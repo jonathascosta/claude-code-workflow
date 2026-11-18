@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 850" width="1280" height="850" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">The working loop</title>
+  <desc id="d">A story goes through seven steps, each handled by a skill: story-start, development, self-review, pr-open, pr-watch, pr-answer and release. The steps fall into three timed phases: Development, Review and Deployment. Amber tags mark the points where the assistant stops and waits for the user's approval.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font-size: 28px; font-weight: 700; fill: #111827; }
+      .sub { font-size: 15px; fill: #4b5563; }
+      .band-label { font-size: 13px; font-weight: 700; letter-spacing: 2px; }
+      .box { fill: #ffffff; stroke-width: 2; }
+      .skill { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 18px; font-weight: 700; fill: #111827; }
+      .step { font-size: 12px; font-weight: 700; fill: #6b7280; }
+      .desc { font-size: 13px; fill: #374151; }
+      .ok { fill: #fef3c7; stroke: #d97706; stroke-width: 1.5; }
+      .ok-text { font-size: 12px; font-weight: 700; fill: #92400e; }
+      .flow { stroke: #374151; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .flow-label { font-size: 12.5px; fill: #374151; font-style: italic; }
+      .side { fill: #f9fafb; stroke: #9ca3af; stroke-width: 1.5; }
+      .side-skill { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 14px; font-weight: 700; fill: #111827; }
+      .side-desc { font-size: 12px; fill: #4b5563; }
+      .rule { fill: #fffbeb; stroke: #d97706; stroke-width: 2; }
+      .rule-text { font-size: 15px; fill: #78350f; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1280" height="850"/>
+
+  <text class="title" x="40" y="48">The working loop</text>
+  <text class="sub" x="40" y="74">One story at a time, one skill per step. Every change of step is timed, and nothing is published without your approval.</text>
+
+  <!-- legend -->
+  <rect class="ok" x="968" y="34" width="72" height="22" rx="11"/>
+  <text class="ok-text" x="1004" y="49" text-anchor="middle">your ok</text>
+  <text class="sub" x="1050" y="50" font-size="13">stops and waits for you</text>
+
+  <!-- phase bands -->
+  <rect x="20" y="104" width="1240" height="196" rx="14" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text class="band-label" x="40" y="128" fill="#1d4ed8">DEVELOPMENT</text>
+  <text class="sub" x="176" y="128" style="font-size:12.5px">from the start of the task until the pull request is opened</text>
+
+  <rect x="630" y="350" width="630" height="240" rx="14" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text class="band-label" x="650" y="374" fill="#6d28d9">REVIEW</text>
+  <text class="sub" x="724" y="374" style="font-size:12.5px">from the pull request opened until the merge</text>
+
+  <rect x="20" y="350" width="590" height="240" rx="14" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text class="band-label" x="40" y="574" fill="#047857">DEPLOYMENT</text>
+  <text class="sub" x="160" y="574" style="font-size:12.5px">from the merge until the task is closed</text>
+
+  <!-- row 1 -->
+  <g>
+    <rect class="box" x="40" y="146" width="250" height="134" rx="12" stroke="#2563eb"/>
+    <text class="step" x="56" y="168">STEP 1</text>
+    <text class="skill" x="56" y="192">story-start</text>
+    <text class="desc" x="56" y="213">Next story on the board, its tasks,</text>
+    <text class="desc" x="56" y="230">the board moves, the branch, a plan.</text>
+    <rect class="ok" x="56" y="244" width="118" height="22" rx="11"/>
+    <text class="ok-text" x="115" y="259" text-anchor="middle">your ok: the plan</text>
+  </g>
+  <g>
+    <rect class="box" x="350" y="146" width="250" height="134" rx="12" stroke="#2563eb"/>
+    <text class="step" x="366" y="168">STEP 2</text>
+    <text class="skill" x="366" y="192">develop</text>
+    <text class="desc" x="366" y="213">Code and unit tests, following</text>
+    <text class="desc" x="366" y="230">the patterns the code already uses.</text>
+  </g>
+  <g>
+    <rect class="box" x="660" y="146" width="250" height="134" rx="12" stroke="#2563eb"/>
+    <text class="step" x="676" y="168">STEP 3</text>
+    <text class="skill" x="676" y="192">self-review</text>
+    <text class="desc" x="676" y="213">Two reviewers: Atlas with context,</text>
+    <text class="desc" x="676" y="230">Spock without. P0 to P2 are fixed.</text>
+  </g>
+  <g>
+    <rect class="box" x="970" y="146" width="250" height="134" rx="12" stroke="#2563eb"/>
+    <text class="step" x="986" y="168">STEP 4</text>
+    <text class="skill" x="986" y="192">pr-open</text>
+    <text class="desc" x="986" y="213">Commit and push, checks, then</text>
+    <text class="desc" x="986" y="230">the pull request, board, announcement.</text>
+    <rect class="ok" x="986" y="244" width="218" height="22" rx="11"/>
+    <text class="ok-text" x="1095" y="259" text-anchor="middle">your ok x2: commit, pull request</text>
+  </g>
+
+  <!-- row 2 -->
+  <g>
+    <rect class="box" x="970" y="392" width="250" height="134" rx="12" stroke="#7c3aed"/>
+    <text class="step" x="986" y="414">STEP 5</text>
+    <text class="skill" x="986" y="438">pr-watch</text>
+    <text class="desc" x="986" y="459">Checks your open pull requests every</text>
+    <text class="desc" x="986" y="476">15 minutes, inside working hours.</text>
+  </g>
+  <g>
+    <rect class="box" x="650" y="392" width="250" height="134" rx="12" stroke="#7c3aed"/>
+    <text class="step" x="666" y="414">STEP 6</text>
+    <text class="skill" x="666" y="438">pr-answer</text>
+    <text class="desc" x="666" y="459">Each comment: fix, reply only, or</text>
+    <text class="desc" x="666" y="476">another story. Reviewed again.</text>
+    <rect class="ok" x="666" y="490" width="218" height="22" rx="11"/>
+    <text class="ok-text" x="775" y="505" text-anchor="middle">your ok x2: plan, commit + replies</text>
+  </g>
+  <g>
+    <rect class="box" x="340" y="392" width="250" height="134" rx="12" stroke="#059669"/>
+    <text class="step" x="356" y="414">STEP 7</text>
+    <text class="skill" x="356" y="438">release</text>
+    <text class="desc" x="356" y="459">Merge, then each environment:</text>
+    <text class="desc" x="356" y="476">approval, deploy, test, promote.</text>
+    <rect class="ok" x="356" y="490" width="218" height="22" rx="11"/>
+    <text class="ok-text" x="465" y="505" text-anchor="middle">your ok: merge, manual runs</text>
+  </g>
+  <g>
+    <rect class="box" x="40" y="392" width="250" height="134" rx="12" stroke="#059669" stroke-dasharray="6 4"/>
+    <text class="step" x="56" y="414">DONE</text>
+    <text class="skill" x="56" y="438">task closed</text>
+    <text class="desc" x="56" y="459">Verified in production. The story</text>
+    <text class="desc" x="56" y="476">closes when all its tasks are closed.</text>
+  </g>
+
+  <!-- main flow -->
+  <path class="flow" d="M290,213 L348,213"/>
+  <path class="flow" d="M600,213 L658,213"/>
+  <path class="flow" d="M910,213 L968,213"/>
+  <path class="flow" d="M1095,280 L1095,390"/>
+  <path class="flow" d="M968,452 L902,452"/>
+  <path class="flow" d="M338,459 L292,459"/>
+  <path class="flow" d="M165,392 L165,282"/>
+  <text class="flow-label" x="175" y="332">next task or story</text>
+  <text class="flow-label" x="1105" y="312">pull request open</text>
+
+  <!-- self-review loop -->
+  <path class="flow" d="M740,146 L740,126 Q740,116 750,116 L820,116 Q830,116 830,126 L830,144"/>
+  <text class="flow-label" x="846" y="122">any change: review again,</text>
+  <text class="flow-label" x="846" y="138">until a round is clean</text>
+
+  <!-- review loop: answers go back to watching -->
+  <path class="flow" d="M775,526 L775,542 Q775,552 785,552 L1085,552 Q1095,552 1095,542 L1095,528"/>
+  <text class="flow-label" x="935" y="578" text-anchor="middle">replies posted: back to waiting for the review</text>
+  <text class="flow-label" x="935" y="443" text-anchor="middle" font-size="12">comments</text>
+
+  <!-- approved: watch -> release -->
+  <path class="flow" d="M1040,392 L1040,340 Q1040,326 1026,326 L479,326 Q465,326 465,340 L465,390"/>
+  <text class="flow-label" x="752" y="318" text-anchor="middle">approved by the team</text>
+
+  <!-- alongside -->
+  <text class="band-label" x="40" y="616" fill="#374151">ALONGSIDE THE LOOP</text>
+  <g>
+    <rect class="side" x="40" y="630" width="190" height="72" rx="10"/>
+    <text class="side-skill" x="54" y="654">status</text>
+    <text class="side-desc" x="54" y="673">Where everything stands and</text>
+    <text class="side-desc" x="54" y="689">what is waiting for you.</text>
+  </g>
+  <g>
+    <rect class="side" x="242" y="630" width="190" height="72" rx="10"/>
+    <text class="side-skill" x="256" y="654">worklog</text>
+    <text class="side-desc" x="256" y="673">Times every stage; reports</text>
+    <text class="side-desc" x="256" y="689">per task and per story.</text>
+  </g>
+  <g>
+    <rect class="side" x="444" y="630" width="190" height="72" rx="10"/>
+    <text class="side-skill" x="458" y="654">message</text>
+    <text class="side-desc" x="458" y="673">Short, plain messages for</text>
+    <text class="side-desc" x="458" y="689">teammates and approvers.</text>
+  </g>
+  <g>
+    <rect class="side" x="646" y="630" width="190" height="72" rx="10"/>
+    <text class="side-skill" x="660" y="654">story-write</text>
+    <text class="side-desc" x="660" y="673">Stories and tasks a reader</text>
+    <text class="side-desc" x="660" y="689">with no context can follow.</text>
+  </g>
+  <g>
+    <rect class="side" x="848" y="630" width="190" height="72" rx="10"/>
+    <text class="side-skill" x="862" y="654">smoke-test</text>
+    <text class="side-desc" x="862" y="673">Tests in an environment,</text>
+    <text class="side-desc" x="862" y="689">reported as a table.</text>
+  </g>
+  <g>
+    <rect class="side" x="1050" y="630" width="190" height="72" rx="10"/>
+    <text class="side-skill" x="1064" y="654" style="font-size:12.5px">pr-review, pr-recheck</text>
+    <text class="side-desc" x="1064" y="673">Reviewing teammates'</text>
+    <text class="side-desc" x="1064" y="689">pull requests.</text>
+  </g>
+
+  <!-- golden rule -->
+  <rect class="rule" x="40" y="726" width="1200" height="100" rx="12"/>
+  <text class="rule-text" x="60" y="757" font-weight="700">The golden rule</text>
+  <text class="rule-text" x="60" y="782">Nothing is committed, pushed, or published on a pull request without your approval. An approval covers only what was shown,</text>
+  <text class="rule-text" x="60" y="804">and whatever is still waiting for you is repeated at the end of every update until you answer.</text>
+</svg>
