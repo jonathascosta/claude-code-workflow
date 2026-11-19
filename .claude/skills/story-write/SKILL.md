@@ -15,7 +15,7 @@ The board's item types and title conventions come from `.claude/project.md`.
 - **The reader has no context.** They did not see this conversation, the experiments or the private tests. Do not refer to any of it. If a finding matters, state the finding.
 - **Short.** A title of a few words; a description of two to five sentences. Common words; the real technical terms where they are needed, never invented ones.
 - **No ticket numbers of past work, no people's names, no "you".** Refer to roles and to parts of the system.
-- **No estimates** unless the project asks for them.
+- **No effort or estimates, ever.** No days, hours, points or sizes in a story or task, in the description or anywhere else on the board.
 - **One outcome per story.** If the text needs "and also", it is two stories. A story that touches several components stays one story and gets one task per component.
 - **Do not present a proposal as decided.** Where a choice is still open, say it is open and who decides.
 - In the language for artifacts from `project.md`.
