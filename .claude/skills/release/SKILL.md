@@ -37,12 +37,12 @@ Use the project's method and commit format from `project.md` (for a squash on Gi
 
 Then:
 
-1. Update the local base branch.
-2. **Delete the feature branch, remote and local, only if it is safe:** the remote branch and the local branch must both point at the head that was merged. If either has a commit beyond it, do not delete: show the extra commits and ask. Never delete a release branch or a shared integration branch.
+1. Refresh the base branch without touching the branch in hand: `git fetch origin <base>`, and also `git fetch origin <base>:<base>` when the base branch is not the one checked out (it only fast-forwards the local base, and refuses otherwise). Never pull into the current branch: another task may be checked out, possibly with uncommitted work, and a pull would create a merge commit nobody approved. New branches start from `origin/<base>`.
+2. **Delete the feature branch, remote and local, only if it is safe:** the remote branch and the local branch must both point at the head that was merged. If either has a commit beyond it, do not delete: show the extra commits and ask. Never delete a release branch or a shared integration branch. Git refuses to delete the branch that is checked out: if it is, and the deletion goes ahead, move off it first, with a clean working tree, by `git switch --detach origin/<base>` (or `git switch <base>` after the fetch above); with uncommitted work, stop and ask.
 3. Mark the task as "pull request merged" on the board, with the exact name from `project.md`, and read it back.
 4. Run the project's steps for "After a merge".
 
-**If the pull request was already merged** by the user in the browser or by someone else (the watcher reported it, or the user says so), there was no yes for this step. Do item 1, then say what follows and ask once: deleting the branch (if it is safe, as in item 2), moving the task on the board, and the project's steps after a merge.
+**If the pull request was already merged** by the user in the browser or by someone else (the watcher reported it, or the user says so), there was no yes for this step. Do item 1, then say what follows and ask once: deleting the branch (if it is safe, as in item 2), moving the task on the board, and the project's steps after a merge. **If it was closed without merging**, stop: tell the user and ask what they want to do, without proposing to delete the branch or move the task.
 
 Worklog: `mark <task id> merged --at <merge time>`; the stage becomes the first environment's `approval_<env>` once its run reaches the gate.
 
@@ -64,7 +64,7 @@ The environments table in `project.md` says which environments are deployed afte
 
 **c. Test.** When the stage succeeds, test in that environment with `smoke-test`, as `project.md` describes. In production, ask before any test that writes data or costs money, saying what it will do. Report the results as a table.
 
-**d. Decide.** If the tests pass, say so and move to the next environment's gate (step a). If they fail, stop and do not promote: show the evidence, say whether the cause is the change, the data or the platform as far as it is shown, and propose what to do. A fix is new work under the same task: a new branch from the base branch, then the normal loop (`self-review`, `pr-open`, review, this skill again); say whether the failed release should be left where it is or rolled back, and let the user decide. Do not promote a release that a later release will replace within the day without asking.
+**d. Decide.** If the tests pass, say so and move to the next environment's gate (step a). If they fail, stop and do not promote: show the evidence, say whether the cause is the change, the data or the platform as far as it is shown, and propose what to do. A fix is new work under the same task: a new branch from `origin/<base>` after a fetch (if another task is checked out, park it first as `pr-answer` describes), then the normal loop (`self-review`, `pr-open`, review, this skill again); say whether the failed release should be left where it is or rolled back, and let the user decide. Do not promote a release that a later release will replace within the day without asking.
 
 Run the project's steps for "Before each promotion" before asking for the next approval.
 

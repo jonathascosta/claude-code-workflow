@@ -1,4 +1,6 @@
-# Claude Code project template
+# Claude Code workflow
+
+*An independent project. It is not an official Anthropic project and is not endorsed by Anthropic.*
 
 A ready-made `.claude/` folder for [Claude Code](https://claude.com/claude-code) that turns one way of working into repeatable skills: pick the next story from the board, develop, review your own change with two independent reviewers, open the pull request, answer the team's review, release through your environments, and close the work. Every step is timed, and nothing is committed, pushed or published without your approval.
 
@@ -14,6 +16,7 @@ A ready-made `.claude/` folder for [Claude Code](https://claude.com/claude-code)
 | **Working rules** | `CLAUDE.md`, loaded into every session. The first rule is the golden rule below. |
 | **One configuration file** | `project.md` holds everything specific to your project. The skills are generic and read it. |
 | **Permission rules** | `settings.json` makes Claude Code itself ask for confirmation before commits, pushes, merges, pull request changes and pipeline runs, as a second barrier. |
+| **An installer** | `install.py` copies the folder into a repository, or the skills and agents into your user folder. It lists what it would change before writing anything, and never overwrites your project's own `CLAUDE.md`, `project.md`, `settings.json` or `.claude/README.md`. |
 
 ## The golden rule
 
@@ -21,7 +24,7 @@ A ready-made `.claude/` folder for [Claude Code](https://claude.com/claude-code)
 
 ## Quick start
 
-1. **Copy the folder.** Copy `.claude/` from this repository into the root of your own repository. If your repository already has a `.claude/settings.json` or a `CLAUDE.md`, merge them by hand instead of overwriting.
+1. **Copy the folder.** From a clone of this repository, run `python install.py project <path to your repository>` to see what it would copy, then again with `--apply`. If your repository already has its own `.claude/CLAUDE.md`, `project.md`, `settings.json` or `README.md`, the script leaves them alone and lists them, so you can merge them by hand; it also warns about a `CLAUDE.md` at the root of your repository, which Claude Code loads too. Copying `.claude/` yourself works as well.
 2. **Describe your project.** Open `.claude/project.md` and replace every `<...>`: your components and how to run their tests, where your board is and what its states are called, your branch and pull request conventions, your environments, who approves each release gate, and the language you want Claude to talk to you in. Write `none` where something does not exist in your project.
 3. **Check the requirements.** You need git, Python 3.9 or later available as `python` (on systems that only have `python3`, add an alias), the [GitHub CLI](https://cli.github.com/) (`gh`) signed in, and the command line of your board and deploy tools, signed in too. On Windows you also need Git Bash, which comes with Git for Windows: several commands in the skills are written for Bash.
 4. **Start a new Claude Code session** in your repository. Skills and agents are loaded when a session starts.
@@ -38,7 +41,7 @@ The full description of every file is in [`.claude/README.md`](.claude/README.md
 | 2 | (develop) | Code and unit tests. | |
 | 3 | `/self-review` | Atlas and Spock review the change. Confirmed findings from P0 to P2 are fixed, and the review repeats until a round is clean. | Decisions that change scope |
 | 4 | `/pr-open` | Shows the commit, pushes it, runs your project's checks, drafts the pull request from your template, opens it, moves the task on the board and drafts the announcement for your team. | The commit; the pull request |
-| 5 | `/pr-watch` | Checks your open pull requests every 15 minutes, inside your team's working hours, and tells you as soon as someone reviews. | |
+| 5 | `/pr-watch` | Checks your open pull requests every 15 minutes, inside the watching window you set, and tells you as soon as someone reviews. | |
 | 6 | `/pr-answer` | Decides, for each comment, between fixing, only replying, and leaving it for another story. Fixes, reviews the fix, and drafts every reply. | The plan; the commit and the replies |
 | 7 | `/release` | Merges, confirms the deploy started, drafts each approval request, follows each environment's deploy, tests there, promotes, and closes the task and the story. | The merge; any run started by hand |
 
@@ -51,6 +54,7 @@ You do not have to call each skill. When a step ends, Claude goes on to the next
 - **Another board.** The skills ask for seven operations (find the next story, create a task, move it, and so on). [`reference/board-operations.md`](.claude/reference/board-operations.md) lists them; [`reference/board-azure-devops.md`](.claude/reference/board-azure-devops.md) implements them for Azure DevOps Boards. For Jira, Backlog or an in-house tool, write the same operations in a new file and point `project.md` at it. A board with no API works in manual mode: Claude tells you what to change and waits.
 - **Another deploy tool.** The same idea, with six operations: [`reference/pipeline-operations.md`](.claude/reference/pipeline-operations.md), implemented for Azure Pipelines in [`reference/pipelines-azure-devops.md`](.claude/reference/pipelines-azure-devops.md).
 - **Steps only your project has.** `project.md` has a section for extra steps at each moment of the loop, such as reserving a release number before a commit or deploying to a development environment before the pull request. The skills run whatever is listed there.
+- **For you only, in every repository.** If you cannot commit a `.claude/` folder to a shared repository, `python install.py user` puts the skills, the agents and the recipes in `~/.claude/` instead. Three things are not installed at that level. **The permission rules**: merge the `permissions` and `attribution` parts of `.claude/settings.json` into `~/.claude/settings.json`, or into a repository's `.claude/settings.local.json`; until you do, Claude Code does not ask before a push, a merge or a `--post`. **A `.claude/project.md` in each repository**, which you can keep out of git with a line in `.git/info/exclude`; point its recipe paths at `~/.claude/reference/`. **The rules of `CLAUDE.md`**, next to it or merged into `~/.claude/CLAUDE.md`. Run the same command again after pulling a new version: it shows what changed and keeps a copy of every file it replaces.
 - **Your language.** Set the chat language in `project.md`, for example Portuguese (Brazil). Everything Claude writes into the repository or for other people stays in the language you set for artifacts, English by default.
 
 ## Limits

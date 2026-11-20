@@ -52,8 +52,8 @@ Leave out everything that is done and needs nothing.
 
 ## 3. Start what should be running
 
-- If a pull request is waiting for review and the watching window in `project.md` is open, start `pr-watch`.
-- If the watcher's single check reported news, treat it as the watcher would: a review goes to `pr-answer`, an approval to `release`. Acknowledge the news (`pr_watch.py <owner/repo> --ack`) only once the user has been told and it is being handled.
+- If the watcher's single check reported news, treat it as the watcher would: a review goes to `pr-answer`, an approval to `release`. Acknowledge the news (`pr_watch.py <owner/repo> --ack`) once the user has been told and it is being handled.
+- Then, if a pull request is waiting for review and the watching window in `project.md` is open, start `pr-watch`. Started before the news is acknowledged, it fires at once with the same news.
 - Ask before anything else.
 
 ## Variants

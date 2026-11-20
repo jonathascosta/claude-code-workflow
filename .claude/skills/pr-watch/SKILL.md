@@ -33,11 +33,12 @@ Read the lines it printed, then act on each kind:
 
 | News | What to do |
 |---|---|
-| A review with comments, or new comments | Record the time in the worklog (`start <task id> fixes --at <the time printed with the news>`), tell the user, and start `pr-answer`: analyse and draft at once; fix and publish only with approval. |
-| Approved by everyone required, nothing blocking | Record `waiting_merge`, tell the user it can be merged, and wait for their yes; then `release`. |
+| A review with comments, or new comments | Record the time in the worklog (`start <task id> fixes --at <the ISO time at the end of the news line>`), tell the user, and start `pr-answer`: analyse and draft at once; fix and publish only with approval. |
+| Approved by everyone required, nothing blocking | Record `waiting_merge`, tell the user, and start `release`: it checks that nothing blocks the merge and asks the merge question. |
 | A check started failing | Read the failure, say whether it comes from our change or from the platform, and what to do. |
-| Merged or closed by someone else | Tell the user, and continue from step 2 of `release` (the part for a pull request that was already merged). |
-| "For your information": merged or closed by you | The user merged it themselves, in the browser. The steps after a merge are waiting: continue from step 2 of `release` (the part for a pull request that was already merged). This line needs no acknowledgement; it is printed once, or on each run while other news is still unacknowledged. |
+| Merged by someone else (the line says MERGED) | Tell the user, and continue from step 2 of `release` (the part for a pull request that was already merged). |
+| Closed without merging, by anyone (the line says CLOSED) | Tell the user and ask what they want to do. Do not propose deleting the branch or moving the task on the board: the work was not merged. |
+| "For your information": merged by you | The user merged it themselves, in the browser. The steps after a merge are waiting: continue from step 2 of `release` (the part for a pull request that was already merged). This line needs no acknowledgement; it is printed once, or on each run while other news is still unacknowledged. If it says CLOSED, treat it as the row above. |
 
 **News is repeated until it is acknowledged.** The watcher does not move its baseline when it prints news, so a report nobody read comes back on the next run. As soon as the user has been told and the news is being handled, acknowledge it: `pr_watch.py <owner/repo> --ack`. Acknowledge early, not at the end of the fix: the acknowledgement covers exactly what was printed, so anything that arrives afterwards is still reported. Then start the watcher again, if any pull request is still open and the window is still open. Starting it without acknowledging makes it fire at once with the same news.
 

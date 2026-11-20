@@ -6,7 +6,7 @@ A starting `.claude/` folder for a new repository. It holds the parts of the Cla
 
 ## How to use it
 
-1. Copy the `.claude/` folder to the root of the new repository.
+1. Copy the `.claude/` folder to the root of the new repository, by hand or with `python install.py project <repository>` from the root of this template (dry run first, then `--apply`).
 2. Fill in `.claude/project.md`: board, repository conventions, pull request rules, environments, approvers and any extra steps this client needs. Set there the language Claude talks to you in and the language of everything it writes for others.
 3. Commit the folder, so everyone working in the repo gets the same agents, skills and rules.
 4. Start a new Claude Code session in the repo. The agents and the skills are picked up at session start.
@@ -79,7 +79,7 @@ python .claude/skills/pr-review/scripts/post_review.py <file> --only 1,2,4 --pos
 
 ## Project copy and personal copy
 
-The same agents and skills can also live at user level (`~/.claude/agents`, `~/.claude/skills`), where they work in every repository without being committed. When both exist, keep them identical: after changing one, copy it over the other. The only intended difference is the script path inside `SKILL.md` (`.claude/skills/...` here, `~/.claude/skills/...` at user level).
+The same agents and skills can also live at user level (`~/.claude/agents`, `~/.claude/skills`, with the recipes in `~/.claude/reference`), where they work in every repository without being committed. `python install.py user`, from the root of this template, installs them there. The only intended difference is the paths inside `SKILL.md` (`.claude/skills/...` and `.claude/agents/...` here, `~/.claude/...` at user level), which the script rewrites. The permission rules of `settings.json` are not installed at user level: merge them by hand, as the main README says. When both copies exist, change the template and install again, so they stay identical.
 
 ## The workflow the skills follow
 
@@ -87,7 +87,7 @@ The same agents and skills can also live at user level (`~/.claude/agents`, `~/.
 2. **Develop**: code and unit tests.
 3. **Review your own change** (`self-review`): Atlas and Spock until a round is clean.
 4. **Commit and open the pull request** (`pr-open`): the project's steps first, then show the commit and wait for approval, show the pull request and wait for approval, open it, move the board, draft the announcement.
-5. **Wait for the review** (`pr-watch`): a background check every 15 minutes inside working hours.
+5. **Wait for the review** (`pr-watch`): a background check every 15 minutes inside the watching window set in `project.md`.
 6. **Answer the reviewers** (`pr-answer`): show the planned fix, fix, review again, show the replies, wait for approval.
 7. **Merge and release** (`release`): merge, board, deploy through the environments with their approvals, test, close the task and the story.
 
@@ -101,13 +101,14 @@ Reviewing teammates' pull requests (`pr-review`, `pr-recheck`) runs alongside.
 
 `settings.json` lists commands under `permissions.ask`. For those, Claude Code shows a confirmation prompt whatever the conversation said, so the golden rule does not depend only on the assistant following it. Every rule is written twice, once for the Bash tool and once for the PowerShell tool.
 
-What they cover: commits and the other commands that create one (merge, rebase, cherry-pick, revert), pushes, the git commands that discard work (`reset --hard`, `clean`, `restore`, `checkout --`, deleting a branch, dropping a stash), every `gh pr` command that changes a pull request, labels, workflow runs and cancellations, `gh api` calls that name a write method or send a body, GraphQL mutations, the two scripts when called with `--post` or `--apply`, and Azure Pipelines runs and cancellations.
+What they cover: commits and the other commands that create one (merge, rebase, cherry-pick, revert, pull), pushes, the git commands that discard work (`reset --hard`, `clean`, `restore`, `checkout -- <path>` with or without a commit before the `--`, `checkout .` and `checkout <commit> .`, `checkout -f` / `--force`, `switch --discard-changes` / `-f` / `--force`, deleting a branch, dropping a stash), each also in its `git -C <dir>` and `git -c <setting>` forms, every `gh pr` command that changes a pull request, labels, workflow runs and cancellations, `gh api` calls that name a write method or send a body, GraphQL mutations, the two scripts when called with `--post` or `--apply`, and Azure Pipelines runs and cancellations.
 
 Limits to know:
 
 - **The rules match the text of the command, and they have not been tested in a real session yet.** After copying the template, check them once: ask Claude to push a throwaway branch (`git push`), and to run `post_review.py` on a review file first in dry run and then with `--only 1 --post`, and confirm that Claude Code asks you before the push and before the `--post`, and not before the dry run. Answer no to the prompts if you do not want the action to happen. If a rule does not fire, the wildcard syntax of your Claude Code version differs: adjust the pattern.
 - **A `gh api` write made with the short `-f` or `-F` flags and no method is not caught**, because the same flags are used by read-only GraphQL queries and a rule on them would prompt constantly. This is why replies to review threads go through `threads.py reply --apply`, which is covered, and are never posted with a hand-written `gh api` call.
 - **A command hidden inside another** (a script that pushes, a shell alias) is not caught.
+- **Some git commands that discard work look like harmless ones**: `git checkout <path>` and `git checkout <commit> <path>` (other than `.`) read like switching branches, and `git switch -C`, `git checkout -B` and `git branch -f` are not listed. They are not caught.
 
 In all those cases the golden rule in `CLAUDE.md` still applies; the rules are the second barrier, not the first.
 

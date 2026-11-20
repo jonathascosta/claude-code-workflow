@@ -30,7 +30,7 @@
   <rect class="bg" width="1280" height="850"/>
 
   <text class="title" x="40" y="48">The working loop</text>
-  <text class="sub" x="40" y="74">One story at a time, one skill per step. Every change of step is timed, and nothing is published without your approval.</text>
+  <text class="sub" x="40" y="74">One skill per step. Every change of step is timed, and nothing is published without your approval.</text>
 
   <!-- legend -->
   <rect class="ok" x="968" y="34" width="72" height="22" rx="11"/>

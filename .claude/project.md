@@ -22,7 +22,7 @@ Known test failures that come from the machine, not the code: <list or none>. Th
 ## Work tracking
 
 - **Tool:** <e.g. Azure DevOps Boards>
-- **Command recipes:** <path to the recipes file for this tool, e.g. `.claude/reference/board-azure-devops.md`; for another tool, write one from `.claude/reference/board-operations.md`>
+- **Command recipes:** <path to the recipes file for this tool, e.g. `.claude/reference/board-azure-devops.md`, or `~/.claude/reference/board-azure-devops.md` after a user-level install; for another tool, write one from `.claude/reference/board-operations.md`>
 - **How it is reached:** <command line, REST API, connector, browser or manual; see `board-operations.md`>
 - **Location:** <organisation / project / team>
 - **Current iteration:** <how to find it, e.g. the iteration whose dates include today; or its name pattern>
@@ -70,7 +70,7 @@ How each moment of the workflow shows on the board. For each, say whether it is 
 
 ## Environments and deploys
 
-- **Command recipes:** <path to the recipes file for the deploy tool, e.g. `.claude/reference/pipelines-azure-devops.md`; for another tool, write one from `.claude/reference/pipeline-operations.md`; or `manual`>
+- **Command recipes:** <path to the recipes file for the deploy tool, e.g. `.claude/reference/pipelines-azure-devops.md`, or `~/.claude/reference/pipelines-azure-devops.md` after a user-level install; for another tool, write one from `.claude/reference/pipeline-operations.md`; or `manual`>
 
 | Environment | When | How a deploy starts | Pipeline or job | Usual duration | How to test there |
 |---|---|---|---|---|---|
