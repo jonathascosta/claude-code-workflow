@@ -81,14 +81,26 @@ The reviewers' reports are leads, not conclusions. For each finding:
 
 Note where Atlas and Spock agree: a finding both reached independently is stronger.
 
+Give every confirmed finding a severity, on the same scale as `self-review`:
+
+| Severity | Meaning |
+|---|---|
+| P0 | Data loss, a security hole, or the change cannot be deployed |
+| P1 | Wrong result or a crash in a case that will happen |
+| P2 | Wrong result or a crash in a case that can happen, or a broken contract for an existing caller |
+| P3 | A real weakness with low impact: an unlikely edge case, a missing test, a misleading name or comment |
+| P4 | Polish |
+
 ## 4. Report to the user
+
+Every finding and every proposed comment shown to the user carries its severity and whether it was reproduced or only reasoned, so the user can decide what to post without asking. This holds for points left out of the comments too.
 
 In this order:
 
-1. The verdict in one or two sentences: can it be approved as is, and what is the most serious point.
-2. The findings worth a comment, most serious first: what goes wrong, in which situation, and how sure you are (reproduced or reasoned).
-3. The proposed comments, each under its name (`123-1`, `123-2`, ...) with the `path:line`, and each in its own code fence so it can be copied raw. Style: English, short, a humble question rather than a verdict ("Question: could X happen when Y? ..."), with the exact `path:line`, and a suggested fix in one line when there is one. No ticket numbers, no people's names beyond the thread itself.
-4. What was checked and found sound, briefly, plus points left out because someone already raised them.
+1. The verdict in one or two sentences: can it be approved as is, and what is the most serious point (with its severity).
+2. The findings worth a comment, most serious first: severity, what goes wrong, in which situation, and how sure you are (reproduced or reasoned).
+3. The proposed comments, each under its name and severity (`123-1 [P2]`, `123-2 [P4]`, ...) with the `path:line`, and each in its own code fence so it can be copied raw. Style: English, short, a humble question rather than a verdict ("Question: could X happen when Y? ..."), with the exact `path:line`, and a suggested fix in one line when there is one. No ticket numbers, no people's names beyond the thread itself.
+4. Points kept out of the comments, each with its severity; what was checked and found sound, briefly; and points left out because someone already raised them.
 5. Offer to post the comments, naming the PR. Wait for the answer.
 
 **Before showing the report, write the review file** (`~/.claude/pr-reviews/<owner>__<repo>/pr<N>.json`) with exactly the comments shown, in the same order, so the numbers on screen and in the file are the same thing:
@@ -98,7 +110,7 @@ In this order:
   "pr_url": "https://github.com/<owner>/<repo>/pull/<N>",
   "head": "<head sha reviewed>",
   "comments": [
-    {"id": 1, "path": "src/module/file.py", "line": 42, "body": "Question: ...", "status": "proposed"}
+    {"id": 1, "severity": "P2", "path": "src/module/file.py", "line": 42, "body": "Question: ...", "status": "proposed"}
   ]
 }
 ```

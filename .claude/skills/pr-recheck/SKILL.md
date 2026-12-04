@@ -63,8 +63,8 @@ Verify every finding against the code before showing it, drop what someone alrea
 ## 4. Report to the user
 
 1. The verdict first: can the user approve, and if not, what is in the way.
-2. One table per PR: thread name, who opened it, verdict, the evidence in a few words. Keep cells short.
-3. New findings, if any, as proposed comments in code fences, in the same style as `pr-review` (short, humble questions in English, exact `path:line`). Append them to the review file with the next ids, status `proposed`. Proposed comments from an earlier round that were never posted stay in the file: before setting the file's `head` to the new head, open each one's line in the new head and correct its line number, or mark it `dropped` if the code it was about is gone. Only then update `head`. Say which are still pending; they are never posted without being named.
+2. One table per PR: thread name, who opened it, the severity of the point it raised (P0 to P4, the `pr-review` scale; from the review file when it is there), verdict, the evidence in a few words. Keep cells short.
+3. New findings, if any, as proposed comments in code fences, in the same style as `pr-review` (short, humble questions in English, exact `path:line`), each named with its severity (`123-5 [P3]`) and marked reproduced or reasoned. A new finding left out of the comments is still listed with its severity. Append them to the review file with the next ids, status `proposed`. Proposed comments from an earlier round that were never posted stay in the file: before setting the file's `head` to the new head, open each one's line in the new head and correct its line number, or mark it `dropped` if the code it was about is gone. Only then update `head`. Say which are still pending; they are never posted without being named.
 4. Checks that are failing, and whether the cause is visible from the diff.
 5. What you could not verify (code that was not run, a deployed dashboard that was not opened).
 6. What you can do next, each needing its own ok: resolve the verified threads, post the new comments, approve.
