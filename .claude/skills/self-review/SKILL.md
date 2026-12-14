@@ -1,7 +1,7 @@
 ---
 name: self-review
 description: Review the user's own change before it goes to a pull request - run the Atlas (with context) and Spock (without context) reviewers on the working tree or the branch, verify their findings, rank them P0 to P4, fix what must be fixed, and repeat until a round comes back clean on the final state. Use when the user asks to review their own work, to run the two-reviewer loop, to ask Atlas and Spock, or to check a change before a commit or a pull request.
-argument-hint: [what to review: the whole branch (default), only the latest change, or a commit range]
+argument-hint: "[what to review: the whole branch (default), only the latest change, or a commit range]"
 ---
 
 # Self-review loop

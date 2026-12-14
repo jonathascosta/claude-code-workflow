@@ -1,7 +1,7 @@
 ---
 name: status
 description: Say where everything stands and what is waiting for the user - tasks in flight and the stage of each, the user's open pull requests and their reviews, teammates' pull requests waiting for the user's review, deploys and approvals in progress, approvals the user still owes, and what to do next. Use at the start of a working day, after a break, or when the user asks what is pending, where things stand, what is needed from them, or for a summary of the day.
-argument-hint: [morning | now | day-summary]
+argument-hint: "[morning | now | day-summary]"
 ---
 
 # Status

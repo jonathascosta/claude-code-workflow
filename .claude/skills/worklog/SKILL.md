@@ -1,7 +1,7 @@
 ---
 name: worklog
 description: Record and report how long each stage of a task takes - development, self-review, checks before the pull request, the team's review, fixes, waiting to merge, approvals, deploys and tests in each environment. Use when the user asks for timings, how long something took, a timing report of tasks or stories, or when another skill moves a task to a new stage.
-argument-hint: [report | open | a task id]
+argument-hint: "[report | open | a task id]"
 ---
 
 # Worklog

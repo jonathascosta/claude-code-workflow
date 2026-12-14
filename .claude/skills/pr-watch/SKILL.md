@@ -1,7 +1,7 @@
 ---
 name: pr-watch
 description: Watch the user's own open pull requests in the background and report as soon as a teammate reviews, comments or approves, a check fails, or one is merged. Use right after opening a pull request, when resuming work on a working day with pull requests waiting for review, or when the user asks to watch or monitor the pull requests.
-argument-hint: [start | check | stop]
+argument-hint: "[start | check | stop]"
 ---
 
 # Watch our pull requests

@@ -1,7 +1,7 @@
 ---
 name: pr-open
 description: Take a finished, self-reviewed change to an open pull request - show what will be committed and wait for approval, commit and push, run the project's checks that need the pushed code, draft the pull request from the project's template and wait for approval, open it with labels and reviewers, move the task on the board, and draft the announcement for the team. Use when the user asks to commit, to prepare or open a pull request, or says the work is ready to go for review.
-argument-hint: [task or branch, if not the current one]
+argument-hint: "[task or branch, if not the current one]"
 ---
 
 # Open a pull request

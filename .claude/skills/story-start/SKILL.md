@@ -1,7 +1,7 @@
 ---
 name: story-start
 description: Start the next piece of work from the board - find the first open story assigned to the user, in board order, that still has work for them, understand it, propose the tasks (one per component the user works on, plus a spike when needed), and after the user's ok create the tasks, move the board, create the branch and present the implementation plan. Use when the user asks to pick up the next story, to start a story, to move on to the next one, or names a story to begin.
-argument-hint: [story id, to start a specific story instead of the next one]
+argument-hint: "[story id, to start a specific story instead of the next one]"
 ---
 
 # Start a story
