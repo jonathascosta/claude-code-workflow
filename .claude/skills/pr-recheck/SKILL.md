@@ -58,7 +58,7 @@ New commits can bring new defects. Review the incremental diff:
 - small (roughly under 150 changed lines): read it yourself;
 - larger, or the whole PR was rewritten: launch `atlas` and `spock` as in `pr-review`, giving Atlas the full list of existing threads and replies so it does not repeat them and can give a verdict per thread, and giving Spock only the location of the diff.
 
-Verify every finding against the code before showing it, drop what someone already raised, and check that each line is inside the diff.
+Verify every finding against the code before showing it, challenge it as `pr-review` step 3 describes (trigger today, already stated, already prevented, worth a change), drop what someone already raised, and check that each line is inside the diff. New findings go into the review file with the same fields as in `pr-review` (`reviewer_severity`, `found_by`, and `kept_out` for those left out).
 
 ## 4. Report to the user
 

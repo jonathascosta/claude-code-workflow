@@ -77,7 +77,14 @@ The reviewers' reports are leads, not conclusions. For each finding:
 2. Reproduce it when that is cheap (a probe on the archive copy, a unit test). Mark what stays "plausible".
 3. Drop it if someone already raised it; tell the user "already raised by X" instead.
 4. Drop style nits and anything without a concrete failure scenario.
-5. Check that the line can carry a comment: it must be inside a diff hunk (`git diff origin/<base>...origin/pr-$N -- <path> | grep '^@@'`). If it is not, anchor on the nearest changed line about the same thing, name the real `path:line` in the text, and tell the user it was moved.
+5. Challenge it before it reaches the user. The reviewers' severity is a proposal; you set the final one. For each finding:
+   - **Does the trigger hold today?** Check it when a query, a grep or a look at the configuration is cheap. If it stays unchecked, the finding is at most P3, and the report says what would raise it.
+   - **Did the author already state it**, as a known limitation or a decision, in the description or a comment? Then drop it, or keep only what is worse than stated.
+   - **Does something already prevent it** (an atomic statement, a validation upstream, a constraint)? Then drop it.
+   - **Would the author reasonably change the code because of it?** If not, keep it out of the comments, in the report only.
+
+   When the final severity differs from the reviewers', show both (`P2 → P3`) with the reason in a few words.
+6. Check that the line can carry a comment: it must be inside a diff hunk (`git diff origin/<base>...origin/pr-$N -- <path> | grep '^@@'`). If it is not, anchor on the nearest changed line about the same thing, name the real `path:line` in the text, and tell the user it was moved.
 
 Note where Atlas and Spock agree: a finding both reached independently is stronger.
 
@@ -86,9 +93,9 @@ Give every confirmed finding a severity, on the same scale as `self-review`:
 | Severity | Meaning |
 |---|---|
 | P0 | Data loss, a security hole, or the change cannot be deployed |
-| P1 | Wrong result or a crash in a case that will happen |
-| P2 | Wrong result or a crash in a case that can happen, or a broken contract for an existing caller |
-| P3 | A real weakness with low impact: an unlikely edge case, a missing test, a misleading name or comment |
+| P1 | Wrong result or a crash in a case that will happen with today's data, users or environments |
+| P2 | Wrong result or a crash in a case that can realistically happen, or a broken contract for an existing caller |
+| P3 | A real weakness with low impact or an unlikely trigger: an edge case, a missing test, a misleading name or comment |
 | P4 | Polish |
 
 ## 4. Report to the user
@@ -110,10 +117,15 @@ In this order:
   "pr_url": "https://github.com/<owner>/<repo>/pull/<N>",
   "head": "<head sha reviewed>",
   "comments": [
-    {"id": 1, "severity": "P2", "path": "src/module/file.py", "line": 42, "body": "Question: ...", "status": "proposed"}
+    {"id": 1, "severity": "P2", "reviewer_severity": "P1", "found_by": ["atlas", "spock"], "path": "src/module/file.py", "line": 42, "body": "Question: ...", "status": "proposed"}
+  ],
+  "kept_out": [
+    {"severity": "P4", "reviewer_severity": "P3", "found_by": ["spock"], "summary": "one line", "reason": "trigger not checked"}
   ]
 }
 ```
+
+`severity` is the final one; `reviewer_severity` is the highest a reviewer gave (or the same, when you agree); `found_by` says who found it (`atlas`, `spock`, `self`). `kept_out` records the findings shown to the user but left out of the comments, and why. These fields measure the reviewers' calibration over time: keep them up to date, including when the user changes a severity or drops a comment (add `"note"` with the reason in a few words).
 
 If the file already exists (an earlier round on the same PR), keep its comments and append the new ones with the next ids. If the user edits a comment's wording, change the body in the file; if they reject one, set its status to `dropped`.
 

@@ -66,14 +66,20 @@ While they run, do not change the code under review, do not review the same code
 
 ## 3. Verify and rank the findings
 
-The reports are leads. For each finding, open the code and confirm it; reproduce it when that is cheap. Drop what cannot be confirmed, saying why in one line. Then give each confirmed finding a priority:
+The reports are leads, and their severities are proposals. For each finding, open the code and confirm it; reproduce it when that is cheap. Drop what cannot be confirmed, saying why in one line. Then challenge what is left:
+
+- **Does the trigger hold today?** Check it when a query, a grep or a look at the configuration is cheap. If it stays unchecked, the finding is at most P3, and the report says what would raise it.
+- **Is it a decision already agreed** for this change, or a limitation the plan already names? Then it is not a finding.
+- **Does something already prevent it** (an atomic statement, a validation upstream, a constraint)? Then drop it.
+
+When the final priority differs from the reviewers', show both (`P2 → P3`) with the reason in a few words. Then give each confirmed finding a priority:
 
 | Priority | Meaning | What happens |
 |---|---|---|
 | P0 | Data loss, a security hole, or the change cannot be deployed | Fixed, always |
-| P1 | Wrong result or a crash in a case that will happen | Fixed, always |
-| P2 | Wrong result or a crash in a case that can happen, or a broken contract for an existing caller | Fixed, always |
-| P3 | A real weakness with low impact: an unlikely edge case, a missing test, a misleading name or comment | Fixed when the fix is small and safe; otherwise listed with a recommendation |
+| P1 | Wrong result or a crash in a case that will happen with today's data, users or environments | Fixed, always |
+| P2 | Wrong result or a crash in a case that can realistically happen, or a broken contract for an existing caller | Fixed, always |
+| P3 | A real weakness with low impact or an unlikely trigger: an edge case, a missing test, a misleading name or comment | Fixed when the fix is small and safe; otherwise listed with a recommendation |
 | P4 | Polish | Fixed only when trivial; otherwise listed |
 
 A P0 to P2 finding whose fix would change the agreed behaviour, the scope or a decision already taken is not fixed silently: it goes to the user as a decision, with options.
